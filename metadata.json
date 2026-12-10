@@ -1,0 +1,6 @@
+{
+  "name": "UK Prop Money",
+  "description": "Legally compliant UK prop money and British prop banknotes for film, television, music videos, theatre, and commercial photography.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
