@@ -80,7 +80,6 @@ export default function AboutUsPage() {
     url: siteConfig.baseUrl,
     logo: `${siteConfig.baseUrl}${siteConfig.logo}`,
     email: siteConfig.contact.email,
-    telephone: siteConfig.contact.phone,
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'London',

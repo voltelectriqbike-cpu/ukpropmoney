@@ -39,7 +39,6 @@ export default function HomePage() {
     url: siteConfig.baseUrl,
     logo: `${siteConfig.baseUrl}${siteConfig.logo}`,
     email: siteConfig.contact.email,
-    telephone: siteConfig.contact.phone,
     description: siteConfig.defaultDescription,
     address: {
       '@type': 'PostalAddress',

@@ -17,7 +17,6 @@ export const siteConfig = {
   ],
   contact: {
     email: 'order@ukpropmoney.com',
-    phone: '+44 20 7946 0821',
     whatsapp: '+44 7846530776',
     whatsappHref: 'https://wa.me/447846530776',
     hours: 'Mon–Fri, 08:30–18:00 GMT',

@@ -125,12 +125,6 @@ export default function ContactPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-semibold text-zinc-900">Art Department Line</dt>
-                  <dd className="mt-1 font-mono tabular-nums text-zinc-700">
-                    {siteConfig.contact.phone}
-                  </dd>
-                </div>
-                <div>
                   <dt className="font-semibold text-zinc-900">Operating Hours</dt>
                   <dd className="mt-1 text-zinc-600">{siteConfig.contact.hours}</dd>
                 </div>
