@@ -11,6 +11,8 @@ export interface InboxMessage {
   phone: string;
   productionName: string;
   packTier: string;
+  deliveryLabel?: string;
+  paymentLabel?: string;
   subject: string;
   bodyText: string;
   sourceForm: 'contact-page' | 'bag-drawer';

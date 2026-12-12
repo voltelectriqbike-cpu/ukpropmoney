@@ -3,14 +3,22 @@
 import crypto from 'node:crypto';
 import { sendZohoOrderEmail } from '@/lib/mail';
 import { pushInboxMessage } from '@/lib/inbox-store';
+import { DEFAULT_DELIVERY_ID, getDeliveryOptionById } from '@/lib/shipping';
+import { DEFAULT_PAYMENT_METHOD_ID, getPaymentMethodById } from '@/lib/payment-methods';
 
 export interface ContactFormState {
   status: 'idle' | 'success' | 'error';
   message: string;
   referenceId?: string;
+  paymentMethodId?: string;
   smtpStatus?: 'sent' | 'awaiting_zoho_password' | 'smtp_error';
   smtpNote?: string;
-  fieldErrors?: Partial<Record<'name' | 'email' | 'phone' | 'packTier' | 'details', string>>;
+  fieldErrors?: Partial<
+    Record<
+      'name' | 'email' | 'phone' | 'packTier' | 'deliveryMethod' | 'paymentMethod' | 'details',
+      string
+    >
+  >;
 }
 
 const ALLOWED_PACK_TIERS = new Set([
@@ -42,6 +50,8 @@ export async function submitPropEnquiry(
   const phone = String(formData.get('phone') ?? '').trim();
   const productionName = String(formData.get('productionName') ?? '').trim();
   const packTier = String(formData.get('packTier') ?? '').trim();
+  const rawDelivery = String(formData.get('deliveryMethod') ?? DEFAULT_DELIVERY_ID).trim();
+  const rawPayment = String(formData.get('paymentMethod') ?? DEFAULT_PAYMENT_METHOD_ID).trim();
   const details = String(formData.get('details') ?? '').trim();
   const rawSource = String(formData.get('sourceForm') ?? '').trim();
   const sourceForm: 'contact-page' | 'bag-drawer' =
@@ -69,12 +79,22 @@ export async function submitPropEnquiry(
     fieldErrors.packTier = 'Please select a UK prop money pack or bespoke tier.';
   }
 
+  const deliveryOption = getDeliveryOptionById(rawDelivery);
+  if (!deliveryOption) {
+    fieldErrors.deliveryMethod = 'Please select a valid delivery option.';
+  }
+
+  const paymentOption = getPaymentMethodById(rawPayment);
+  if (!paymentOption) {
+    fieldErrors.paymentMethod = 'Please select a valid payment method.';
+  }
+
   if (details.length < 15 || details.length > 4000) {
     fieldErrors.details =
       'Please provide at least 15 characters describing your shoot dates, denominations, or delivery postcode.';
   }
 
-  if (Object.keys(fieldErrors).length > 0) {
+  if (Object.keys(fieldErrors).length > 0 || !deliveryOption || !paymentOption) {
     return {
       status: 'error',
       message: 'Please correct the highlighted fields below before submitting.',
@@ -92,9 +112,16 @@ export async function submitPropEnquiry(
     phone,
     productionName,
     packTier,
+    deliveryLabel: deliveryOption.label,
+    deliveryFeeFormatted: deliveryOption.feeFormatted,
+    paymentLabel: paymentOption.label,
     details,
     sourceForm,
   });
+
+  const deliverySummaryLine = `Delivery Method: ${deliveryOption.label} (${deliveryOption.feeFormatted})`;
+  const paymentSummaryLine = `Payment Method: ${paymentOption.label}`;
+  const enrichedBody = `${details}\n\n${deliverySummaryLine}\n${paymentSummaryLine}`;
 
   pushInboxMessage({
     id: crypto.randomUUID(),
@@ -105,8 +132,10 @@ export async function submitPropEnquiry(
     phone,
     productionName,
     packTier,
+    deliveryLabel: `${deliveryOption.label} (${deliveryOption.feeFormatted})`,
+    paymentLabel: paymentOption.label,
     subject: `${referenceId} — Order / Enquiry from ${name}`,
-    bodyText: details,
+    bodyText: enrichedBody,
     sourceForm,
     smtpStatus: smtpResult.status,
     smtpNote: smtpResult.note,
@@ -117,8 +146,9 @@ export async function submitPropEnquiry(
   return {
     status: 'success',
     referenceId,
+    paymentMethodId: paymentOption.id,
     smtpStatus: smtpResult.status,
     smtpNote: smtpResult.note,
-    message: `Thank you, ${name}${productionName ? ` (${productionName})` : ''}. Your enquiry ${referenceId} has been routed to ${smtpResult.toAddress}. We will reply to ${email} within two business hours.`,
+    message: `Thank you, ${name}${productionName ? ` (${productionName})` : ''}. Your order ${referenceId} (${deliveryOption.label}, ${paymentOption.label}) has been routed to ${smtpResult.toAddress}. We will respond within two business hours.`,
   };
 }

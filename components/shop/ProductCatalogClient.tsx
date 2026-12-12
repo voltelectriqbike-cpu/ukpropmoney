@@ -46,7 +46,7 @@ export function ProductCatalogClient({ products }: ProductCatalogClientProps) {
         <div
           role="tablist"
           aria-label="Filter prop currency by category"
-          className="flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1"
+          className="flex flex-wrap items-center gap-1 rounded-lg bg-zinc-100 p-1"
         >
           {CATEGORY_FILTERS.map((filter) => {
             const isActive = activeCategory === filter.value;
@@ -64,8 +64,8 @@ export function ProductCatalogClient({ products }: ProductCatalogClientProps) {
                 onClick={() => setActiveCategory(filter.value)}
                 className={`min-h-[36px] rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   isActive
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-zinc-900 shadow-xs'
+                    : 'text-zinc-600 hover:text-zinc-900'
                 }`}
               >
                 {filter.label} ({count})
@@ -74,7 +74,7 @@ export function ProductCatalogClient({ products }: ProductCatalogClientProps) {
           })}
         </div>
 
-        <p className="font-mono text-xs tabular-nums text-slate-600">
+        <p className="font-mono text-xs tabular-nums text-zinc-600">
           Showing {filteredProducts.length} of {products.length} products
         </p>
       </div>
@@ -88,11 +88,11 @@ export function ProductCatalogClient({ products }: ProductCatalogClientProps) {
           return (
             <article
               key={product.id}
-              className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-transform duration-200 hover:-translate-y-0.5"
+              className="flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white transition-transform duration-200 hover:-translate-y-0.5"
             >
               <Link
                 href={`/products/${product.slug}`}
-                className="relative aspect-[4/3] w-full overflow-hidden border-b border-slate-100 bg-slate-50 p-4"
+                className="relative aspect-[4/3] w-full overflow-hidden border-b border-zinc-100 bg-zinc-50 p-4"
               >
                 <Image
                   src={product.image}
@@ -107,28 +107,28 @@ export function ProductCatalogClient({ products }: ProductCatalogClientProps) {
               </Link>
 
               <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
+                <div className="flex items-center justify-between gap-2 text-xs text-zinc-500">
                   <span>{product.category}</span>
                   <span>{product.isBestSeller ? 'Best Seller' : 'In Stock'}</span>
                 </div>
 
-                <h2 className="mt-1.5 text-base font-semibold text-slate-900">
+                <h2 className="mt-1.5 text-base font-semibold text-zinc-900">
                   <Link
                     href={`/products/${product.slug}`}
-                    className="hover:text-emerald-800 hover:underline underline-offset-4"
+                    className="hover:text-yellow-800 hover:underline underline-offset-4"
                   >
                     {product.name}
                   </Link>
                 </h2>
 
-                <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-slate-600">
+                <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-zinc-600">
                   {product.description}
                 </p>
 
                 <div className="mt-4 space-y-1.5">
                   <label
                     htmlFor={`pkg-${product.id}`}
-                    className="block text-xs font-medium text-slate-700"
+                    className="block text-xs font-medium text-zinc-700"
                   >
                     Package &amp; Bundle Value
                   </label>
@@ -141,7 +141,7 @@ export function ProductCatalogClient({ products }: ProductCatalogClientProps) {
                         [product.id]: e.target.value,
                       }))
                     }
-                    className="block min-h-[38px] w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20"
+                    className="block min-h-[38px] w-full rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-900 focus:border-yellow-700 focus:outline-none focus:ring-2 focus:ring-yellow-700/20"
                   >
                     {product.variations.map((v) => (
                       <option key={v.id} value={v.id}>
@@ -151,18 +151,18 @@ export function ProductCatalogClient({ products }: ProductCatalogClientProps) {
                   </select>
                 </div>
 
-                <div className="mt-5 flex items-baseline justify-between border-t border-slate-100 pt-4">
+                <div className="mt-5 flex items-baseline justify-between border-t border-zinc-100 pt-4">
                   <div>
-                    <span className="font-mono text-lg font-bold tabular-nums text-slate-900">
+                    <span className="font-mono text-lg font-bold tabular-nums text-zinc-900">
                       {formatCurrency(activeVar.numericPrice, product.currency)}
                     </span>
-                    <span className="ml-1.5 text-xs text-slate-500">
+                    <span className="ml-1.5 text-xs text-zinc-500">
                       ({activeVar.yieldsWorth})
                     </span>
                   </div>
                   <Link
                     href={`/products/${product.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 hover:underline underline-offset-4"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-yellow-800 hover:underline underline-offset-4"
                   >
                     <span>Specs</span>
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -186,7 +186,7 @@ export function ProductCatalogClient({ products }: ProductCatalogClientProps) {
                       noteCount: activeVar.noteCount,
                     })
                   }
-                  className="mt-4 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-800 whitespace-nowrap"
+                  className="mt-4 inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg bg-yellow-700 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-yellow-800 whitespace-nowrap"
                 >
                   <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>

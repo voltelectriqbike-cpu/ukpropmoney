@@ -6,6 +6,7 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { CartProvider } from '@/components/shop/CartProvider';
 import { CartDrawer } from '@/components/shop/CartDrawer';
+import { WhatsAppLiveChat } from '@/components/layout/WhatsAppLiveChat';
 
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -30,17 +31,22 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.baseUrl),
+  icons: {
+    icon: siteConfig.logo,
+    apple: siteConfig.logo,
+  },
   title: {
     default: siteConfig.defaultTitle,
     template: siteConfig.titleTemplate,
   },
   description: siteConfig.defaultDescription,
   keywords: [
+    'realistic prop money',
+    'prop money',
     'uk prop money',
     'british prop money',
-    'british prop banknotes',
-    'film prop money uk',
-    'stage prop money sterling',
+    'prop movie money',
+    'motion picture prop money',
     'compliant prop banknotes',
   ],
   authors: [{ name: siteConfig.legalName, url: siteConfig.baseUrl }],
@@ -86,12 +92,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body
         suppressHydrationWarning
-        className="flex min-h-screen flex-col bg-white font-sans text-slate-900 antialiased"
+        className="flex min-h-screen flex-col bg-white font-sans text-zinc-900 antialiased"
       >
         <CartProvider>
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-emerald-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-yellow-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
           >
             Skip to main content
           </a>
@@ -101,6 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <SiteFooter />
           <CartDrawer />
+          <WhatsAppLiveChat />
         </CartProvider>
       </body>
     </html>

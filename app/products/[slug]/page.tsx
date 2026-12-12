@@ -138,30 +138,30 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={productSchema} />
 
-      <div className="border-b border-slate-200 bg-slate-50">
+      <div className="border-b border-zinc-200 bg-zinc-50">
         <div className="mx-auto max-w-6xl px-6 py-8">
           <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-600">
+            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-zinc-600">
               <li>
-                <Link href="/" className="transition-colors hover:text-emerald-800 hover:underline">
+                <Link href="/" className="transition-colors hover:text-yellow-800 hover:underline">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">
-                <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+                <ChevronRight className="h-3.5 w-3.5 text-zinc-400" />
               </li>
               <li>
                 <Link
                   href={`/products?category=${categoryQuery}`}
-                  className="transition-colors hover:text-emerald-800 hover:underline"
+                  className="transition-colors hover:text-yellow-800 hover:underline"
                 >
                   {product.category}
                 </Link>
               </li>
               <li aria-hidden="true">
-                <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+                <ChevronRight className="h-3.5 w-3.5 text-zinc-400" />
               </li>
-              <li aria-current="page" className="text-slate-900">
+              <li aria-current="page" className="text-zinc-900">
                 {product.name}
               </li>
             </ol>
@@ -174,7 +174,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           {/* Left Sticky Gallery */}
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-24 space-y-4">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-6">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50 p-6">
                 <Image
                   src={product.image}
                   alt={product.imageAlt}
@@ -187,13 +187,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 />
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
-                <h2 className="text-sm font-semibold text-slate-900">Product Specifications</h2>
-                <dl className="mt-3 divide-y divide-slate-200 text-xs">
+              <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-5">
+                <h2 className="text-sm font-semibold text-zinc-900">Product Specifications</h2>
+                <dl className="mt-3 divide-y divide-zinc-200 text-xs">
                   {product.specs.map((spec) => (
                     <div key={spec.label} className="flex justify-between gap-4 py-2.5">
-                      <dt className="text-slate-500">{spec.label}</dt>
-                      <dd className="text-right font-medium text-slate-900">{spec.value}</dd>
+                      <dt className="text-zinc-500">{spec.label}</dt>
+                      <dd className="text-right font-medium text-zinc-900">{spec.value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -204,25 +204,25 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           {/* Right Contiguous Purchase Module */}
           <div className="lg:col-span-7 space-y-8">
             <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600">
-                <span className="text-emerald-800">{product.category}</span>
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-600">
+                <span className="text-yellow-800">{product.category}</span>
                 <span aria-hidden="true">·</span>
                 <span>{product.seriesLabel}</span>
                 <span aria-hidden="true">·</span>
-                <span className="inline-flex items-center gap-1 font-mono tabular-nums text-slate-800">
+                <span className="inline-flex items-center gap-1 font-mono tabular-nums text-zinc-800">
                   <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" aria-hidden="true" />
                   {product.ratingValue} ({product.reviewCount} {product.reviewCount === 1 ? 'review' : 'reviews'})
                 </span>
               </div>
 
               <h1
-                className="mt-3 font-serif font-bold tracking-tight text-slate-900"
+                className="mt-3 font-serif font-bold tracking-tight text-zinc-900"
                 style={{ fontSize: 'clamp(1.85rem, 3vw, 2.75rem)', lineHeight: 1.15, textWrap: 'balance' }}
               >
                 {product.name}
               </h1>
 
-              <p className="mt-4 text-base leading-relaxed text-slate-700">
+              <p className="mt-4 text-base leading-relaxed text-zinc-700">
                 {product.description}
               </p>
             </div>
@@ -231,13 +231,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
             {/* Bundle Price Breakdown Table */}
             <div className="space-y-3">
-              <h2 className="font-serif text-xl font-bold text-slate-900">
+              <h2 className="font-serif text-xl font-bold text-zinc-900">
                 Bundle Value &amp; Pricing Tiers
               </h2>
-              <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <div className="overflow-x-auto rounded-xl border border-zinc-200">
                 <table className="w-full min-w-[480px] border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 bg-slate-900 text-white">
+                    <tr className="border-b border-zinc-200 bg-zinc-900 text-white">
                       <th scope="col" className="px-4 py-3 font-semibold">
                         Package Tier
                       </th>
@@ -252,19 +252,19 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-200 bg-white">
+                  <tbody className="divide-y divide-zinc-200 bg-white">
                     {product.variations.map((v) => (
-                      <tr key={v.id} className="hover:bg-slate-50">
-                        <th scope="row" className="px-4 py-3 font-semibold text-slate-900">
+                      <tr key={v.id} className="hover:bg-zinc-50">
+                        <th scope="row" className="px-4 py-3 font-semibold text-zinc-900">
                           {v.label}
                         </th>
-                        <td className="px-4 py-3 font-mono font-semibold tabular-nums text-emerald-900">
+                        <td className="px-4 py-3 font-mono font-semibold tabular-nums text-yellow-900">
                           {v.priceFormatted}
                         </td>
-                        <td className="px-4 py-3 font-mono tabular-nums text-slate-700">
+                        <td className="px-4 py-3 font-mono tabular-nums text-zinc-700">
                           {v.yieldsWorth} worth
                         </td>
-                        <td className="px-4 py-3 font-mono tabular-nums text-slate-700">
+                        <td className="px-4 py-3 font-mono tabular-nums text-zinc-700">
                           {v.noteCount.toLocaleString('en-GB')} notes
                         </td>
                       </tr>
@@ -279,18 +279,18 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         {/* Other Denominations */}
         <section
           aria-labelledby="other-denominations-heading"
-          className="mt-16 border-t border-slate-200 pt-12"
+          className="mt-16 border-t border-zinc-200 pt-12"
         >
           <div className="flex items-center justify-between gap-4">
             <h2
               id="other-denominations-heading"
-              className="font-serif text-2xl font-bold text-slate-900"
+              className="font-serif text-2xl font-bold text-zinc-900"
             >
               Other {product.category} Denominations
             </h2>
             <Link
               href={`/products?category=${categoryQuery}`}
-              className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-800 hover:underline underline-offset-4"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-yellow-800 hover:underline underline-offset-4"
             >
               <span>View all</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -302,9 +302,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <Link
                 key={rel.id}
                 href={`/products/${rel.slug}`}
-                className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-emerald-700"
+                className="flex items-center gap-4 rounded-xl border border-zinc-200 bg-white p-4 transition-colors hover:border-yellow-700"
               >
-                <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-slate-50 p-1.5">
+                <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-zinc-50 p-1.5">
                   <Image
                     src={rel.image}
                     alt={rel.imageAlt}
@@ -316,8 +316,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-slate-900">{rel.name}</p>
-                  <p className="mt-0.5 font-mono text-xs tabular-nums text-emerald-800">
+                  <p className="text-sm font-semibold text-zinc-900">{rel.name}</p>
+                  <p className="mt-0.5 font-mono text-xs tabular-nums text-yellow-800">
                     From {rel.price} ({rel.originalPrice})
                   </p>
                 </div>

@@ -13,7 +13,7 @@ export function FaqAccordion({ items, idPrefix = 'faq' }: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-slate-200 border-y border-slate-200">
+    <div className="divide-y divide-zinc-200 border-y border-zinc-200">
       {items.map((item, index) => {
         const isOpen = openIndex === index;
         const buttonId = `${idPrefix}-trigger-${index}`;
@@ -28,12 +28,12 @@ export function FaqAccordion({ items, idPrefix = 'faq' }: FaqAccordionProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
-                className="flex min-h-[52px] w-full items-center justify-between gap-4 py-4 text-left text-base font-semibold text-slate-900 transition-colors hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                className="flex min-h-[52px] w-full items-center justify-between gap-4 py-4 text-left text-base font-semibold text-zinc-900 transition-colors hover:text-yellow-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-700"
               >
                 <span>{item.question}</span>
                 <ChevronDown
-                  className={`h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200 ${
-                    isOpen ? 'rotate-180 text-emerald-700' : ''
+                  className={`h-5 w-5 shrink-0 text-zinc-500 transition-transform duration-200 ${
+                    isOpen ? 'rotate-180 text-yellow-700' : ''
                   }`}
                   aria-hidden="true"
                 />
@@ -44,7 +44,7 @@ export function FaqAccordion({ items, idPrefix = 'faq' }: FaqAccordionProps) {
               role="region"
               aria-labelledby={buttonId}
               hidden={!isOpen}
-              className="pb-5 pr-8 text-sm leading-relaxed text-slate-600 sm:text-base"
+              className="pb-5 pr-8 text-sm leading-relaxed text-zinc-600 sm:text-base"
             >
               <p>{item.answer}</p>
             </div>

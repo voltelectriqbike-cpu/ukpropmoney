@@ -124,20 +124,20 @@ export default async function PillarHubPage({ params }: HubPageProps) {
       <JsonLd data={articleSchema} />
       <JsonLd data={faqSchema} />
 
-      <div className="border-b border-slate-200 bg-slate-50">
+      <div className="border-b border-zinc-200 bg-zinc-50">
         <div className="mx-auto max-w-6xl px-6 py-10 lg:py-14">
           {/* Visual Breadcrumbs */}
           <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-600">
+            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-zinc-600">
               <li>
-                <Link href="/" className="transition-colors hover:text-emerald-800 hover:underline">
+                <Link href="/" className="transition-colors hover:text-yellow-800 hover:underline">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">
-                <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+                <ChevronRight className="h-3.5 w-3.5 text-zinc-400" />
               </li>
-              <li aria-current="page" className="text-slate-900">
+              <li aria-current="page" className="text-zinc-900">
                 {page.metaTitle}
               </li>
             </ol>
@@ -145,33 +145,33 @@ export default async function PillarHubPage({ params }: HubPageProps) {
 
           <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="flex flex-col justify-center lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600">
-                <span className="text-emerald-800">{page.kicker}</span>
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-600">
+                <span className="text-yellow-800">{page.kicker}</span>
                 <span aria-hidden="true">·</span>
                 <span>Updated {page.updatedAt}</span>
                 <span aria-hidden="true">·</span>
                 <span>{page.readTime}</span>
               </div>
               <h1
-                className="mt-3 font-serif font-bold tracking-tight text-slate-900"
+                className="mt-3 font-serif font-bold tracking-tight text-zinc-900"
                 style={{ fontSize: 'clamp(2rem, 3.4vw, 3rem)', lineHeight: 1.12, textWrap: 'balance' }}
               >
                 {page.h1}
               </h1>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg">
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-700 sm:text-lg">
                 {page.lead}
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-4">
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 whitespace-nowrap"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-yellow-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-yellow-800 whitespace-nowrap"
                 >
                   <span>Request Production Pack</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/prop-money-packs-pricing"
-                  className="text-sm font-semibold text-slate-800 underline-offset-4 hover:text-emerald-800 hover:underline whitespace-nowrap"
+                  className="text-sm font-semibold text-zinc-800 underline-offset-4 hover:text-yellow-800 hover:underline whitespace-nowrap"
                 >
                   View pack pricing
                 </Link>
@@ -179,7 +179,7 @@ export default async function PillarHubPage({ params }: HubPageProps) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative h-full min-h-[240px] overflow-hidden rounded-xl border border-slate-200 bg-slate-900">
+              <div className="relative h-full min-h-[240px] overflow-hidden rounded-xl border border-zinc-200 bg-zinc-900">
                 <Image
                   src={page.heroImage}
                   alt={page.heroAlt}
@@ -201,8 +201,8 @@ export default async function PillarHubPage({ params }: HubPageProps) {
         <div className="grid gap-12 lg:grid-cols-12">
           <aside className="lg:col-span-4" aria-label="Table of Contents">
             <div className="lg:sticky lg:top-24 space-y-6">
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
-                <h2 className="text-sm font-semibold tracking-wide text-slate-900">
+              <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-6">
+                <h2 className="text-sm font-semibold tracking-wide text-zinc-900">
                   On this page
                 </h2>
                 <nav aria-label="Section navigation" className="mt-4">
@@ -211,9 +211,9 @@ export default async function PillarHubPage({ params }: HubPageProps) {
                       <li key={section.id}>
                         <a
                           href={`#${section.id}`}
-                          className="flex items-start gap-2 text-slate-700 transition-colors hover:text-emerald-800 hover:underline underline-offset-4"
+                          className="flex items-start gap-2 text-zinc-700 transition-colors hover:text-yellow-800 hover:underline underline-offset-4"
                         >
-                          <span className="font-mono text-xs tabular-nums text-emerald-800 pt-0.5">
+                          <span className="font-mono text-xs tabular-nums text-yellow-800 pt-0.5">
                             0{idx + 1}.
                           </span>
                           <span>{section.heading}</span>
@@ -223,9 +223,9 @@ export default async function PillarHubPage({ params }: HubPageProps) {
                     <li>
                       <a
                         href="#hub-faq"
-                        className="flex items-start gap-2 text-slate-700 transition-colors hover:text-emerald-800 hover:underline underline-offset-4"
+                        className="flex items-start gap-2 text-zinc-700 transition-colors hover:text-yellow-800 hover:underline underline-offset-4"
                       >
-                        <span className="font-mono text-xs tabular-nums text-emerald-800 pt-0.5">
+                        <span className="font-mono text-xs tabular-nums text-yellow-800 pt-0.5">
                           0{page.sections.length + 1}.
                         </span>
                         <span>Frequently Asked Questions</span>
@@ -235,17 +235,17 @@ export default async function PillarHubPage({ params }: HubPageProps) {
                 </nav>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-white p-6">
-                <h2 className="text-sm font-semibold text-slate-900">
+              <div className="rounded-xl border border-zinc-200 bg-white p-6">
+                <h2 className="text-sm font-semibold text-zinc-900">
                   Urgent Studio Shoot?
                 </h2>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                <p className="mt-2 text-xs leading-relaxed text-zinc-600">
                   Same-day runner dispatch across Greater London, Pinewood, and Leavesden for
                   orders confirmed before 14:00 GMT.
                 </p>
                 <Link
                   href="/contact"
-                  className="mt-4 inline-flex min-h-[40px] w-full items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800"
+                  className="mt-4 inline-flex min-h-[40px] w-full items-center justify-center rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800"
                 >
                   Contact Dispatch Desk
                 </Link>
@@ -256,26 +256,26 @@ export default async function PillarHubPage({ params }: HubPageProps) {
           <article className="lg:col-span-8 space-y-12">
             {page.sections.map((section) => (
               <section key={section.id} id={section.id} className="scroll-mt-24 space-y-4">
-                <h2 className="font-serif text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                <h2 className="font-serif text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
                   {section.heading}
                 </h2>
                 {section.paragraphs.map((paragraph, pIdx) => (
-                  <p key={pIdx} className="text-base leading-relaxed text-slate-700">
+                  <p key={pIdx} className="text-base leading-relaxed text-zinc-700">
                     {paragraph}
                   </p>
                 ))}
                 {section.bullets && (
-                  <ul className="mt-4 list-disc space-y-2.5 border-t border-slate-200 pl-5 pt-4 text-sm leading-relaxed text-slate-700 marker:text-emerald-700 sm:text-base">
+                  <ul className="mt-4 list-disc space-y-2.5 border-t border-zinc-200 pl-5 pt-4 text-sm leading-relaxed text-zinc-700 marker:text-yellow-700 sm:text-base">
                     {section.bullets.map((bullet) => (
                       <li key={bullet}>{bullet}</li>
                     ))}
                   </ul>
                 )}
                 {section.table && (
-                  <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200">
+                  <div className="mt-6 overflow-x-auto rounded-xl border border-zinc-200">
                     <table className="w-full min-w-[540px] border-collapse text-left text-sm">
                       <thead>
-                        <tr className="border-b border-slate-200 bg-slate-900 text-white">
+                        <tr className="border-b border-zinc-200 bg-zinc-900 text-white">
                           {section.table.headers.map((header) => (
                             <th key={header} scope="col" className="px-4 py-3 font-semibold">
                               {header}
@@ -283,16 +283,16 @@ export default async function PillarHubPage({ params }: HubPageProps) {
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-200 bg-white">
+                      <tbody className="divide-y divide-zinc-200 bg-white">
                         {section.table.rows.map((row, rIdx) => (
-                          <tr key={rIdx} className="hover:bg-slate-50">
+                          <tr key={rIdx} className="hover:bg-zinc-50">
                             {row.map((cell, cIdx) => (
                               <td
                                 key={cIdx}
                                 className={`px-4 py-3 ${
                                   cIdx === 0
-                                    ? 'font-semibold text-slate-900'
-                                    : 'font-mono text-xs tabular-nums text-slate-700 sm:text-sm'
+                                    ? 'font-semibold text-zinc-900'
+                                    : 'font-mono text-xs tabular-nums text-zinc-700 sm:text-sm'
                                 }`}
                               >
                                 {cell}
@@ -308,8 +308,8 @@ export default async function PillarHubPage({ params }: HubPageProps) {
             ))}
 
             {/* Hub FAQs */}
-            <section id="hub-faq" className="scroll-mt-24 border-t border-slate-200 pt-10">
-              <h2 className="mb-6 font-serif text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <section id="hub-faq" className="scroll-mt-24 border-t border-zinc-200 pt-10">
+              <h2 className="mb-6 font-serif text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
                 Frequently Asked Questions
               </h2>
               <FaqAccordion items={page.faqs} idPrefix={`hub-${page.slug}`} />
@@ -318,11 +318,11 @@ export default async function PillarHubPage({ params }: HubPageProps) {
             {/* Contextual Internal Links */}
             <section
               aria-labelledby="related-guides-heading"
-              className="border-t border-slate-200 pt-10"
+              className="border-t border-zinc-200 pt-10"
             >
               <h2
                 id="related-guides-heading"
-                className="font-serif text-2xl font-bold tracking-tight text-slate-900"
+                className="font-serif text-2xl font-bold tracking-tight text-zinc-900"
               >
                 Related UK Prop Money Guides
               </h2>
@@ -331,15 +331,15 @@ export default async function PillarHubPage({ params }: HubPageProps) {
                   <Link
                     key={rel.slug}
                     href={`/${rel.slug}`}
-                    className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-5 transition-colors hover:border-emerald-700 hover:bg-white"
+                    className="flex flex-col justify-between rounded-xl border border-zinc-200 bg-zinc-50 p-5 transition-colors hover:border-yellow-700 hover:bg-white"
                   >
                     <div>
-                      <p className="text-xs font-medium text-emerald-800">{rel.readTime}</p>
-                      <h3 className="mt-1.5 text-sm font-semibold text-slate-900">
+                      <p className="text-xs font-medium text-yellow-800">{rel.readTime}</p>
+                      <h3 className="mt-1.5 text-sm font-semibold text-zinc-900">
                         {rel.metaTitle}
                       </h3>
                     </div>
-                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-emerald-800">
+                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-yellow-800">
                       <span>Read guide</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>

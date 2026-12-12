@@ -7,6 +7,9 @@ export interface ZohoOrderEmailInput {
   phone: string;
   productionName: string;
   packTier: string;
+  deliveryLabel: string;
+  deliveryFeeFormatted: string;
+  paymentLabel: string;
   details: string;
   sourceForm: 'contact-page' | 'bag-drawer';
 }
@@ -59,6 +62,8 @@ export async function sendZohoOrderEmail(input: ZohoOrderEmailInput): Promise<Zo
   const cleanEmail = sanitizeHeaderValue(input.customerEmail);
   const cleanProduction = sanitizeHeaderValue(input.productionName);
   const cleanPackTier = sanitizeHeaderValue(input.packTier);
+  const cleanDelivery = sanitizeHeaderValue(`${input.deliveryLabel} — ${input.deliveryFeeFormatted}`);
+  const cleanPayment = sanitizeHeaderValue(input.paymentLabel);
   const cleanPhone = sanitizeHeaderValue(input.phone);
 
   const transporter = nodemailer.createTransport({
@@ -81,6 +86,8 @@ export async function sendZohoOrderEmail(input: ZohoOrderEmailInput): Promise<Zo
     `Phone: ${cleanPhone || 'Not provided'}`,
     `Production / Company: ${cleanProduction || 'Not provided'}`,
     `Selected Pack / Tier: ${cleanPackTier}`,
+    `Delivery Option & Fee: ${cleanDelivery}`,
+    `Payment Method: ${cleanPayment}`,
     '',
     'Order / Enquiry Details:',
     input.details,
@@ -88,7 +95,7 @@ export async function sendZohoOrderEmail(input: ZohoOrderEmailInput): Promise<Zo
 
   const htmlBody = `
     <div style="font-family:system-ui,-apple-system,sans-serif;max-width:600px;color:#0f172a;line-height:1.5;">
-      <h2 style="margin:0 0 12px;color:#065f46;">New UK Prop Money Enquiry (${escapeHtml(input.referenceId)})</h2>
+      <h2 style="margin:0 0 12px;color:#854d0e;">New UK Prop Money Enquiry (${escapeHtml(input.referenceId)})</h2>
       <table style="width:100%;border-collapse:collapse;margin-bottom:16px;font-size:14px;">
         <tr><td style="padding:6px 0;color:#475569;width:160px;">Source</td><td style="padding:6px 0;font-weight:600;">${escapeHtml(input.sourceForm)}</td></tr>
         <tr><td style="padding:6px 0;color:#475569;">Customer Name</td><td style="padding:6px 0;font-weight:600;">${escapeHtml(cleanName)}</td></tr>
@@ -96,6 +103,8 @@ export async function sendZohoOrderEmail(input: ZohoOrderEmailInput): Promise<Zo
         <tr><td style="padding:6px 0;color:#475569;">Telephone</td><td style="padding:6px 0;">${escapeHtml(cleanPhone || 'Not provided')}</td></tr>
         <tr><td style="padding:6px 0;color:#475569;">Production</td><td style="padding:6px 0;">${escapeHtml(cleanProduction || 'Not provided')}</td></tr>
         <tr><td style="padding:6px 0;color:#475569;">Pack Tier</td><td style="padding:6px 0;font-weight:600;">${escapeHtml(cleanPackTier)}</td></tr>
+        <tr><td style="padding:6px 0;color:#475569;">Delivery &amp; Fee</td><td style="padding:6px 0;font-weight:600;color:#854d0e;">${escapeHtml(cleanDelivery)}</td></tr>
+        <tr><td style="padding:6px 0;color:#475569;">Payment Method</td><td style="padding:6px 0;font-weight:600;color:#18181b;">${escapeHtml(cleanPayment)}</td></tr>
       </table>
       <div style="padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;white-space:pre-wrap;font-size:14px;">${escapeHtml(input.details)}</div>
     </div>

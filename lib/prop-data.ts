@@ -59,30 +59,17 @@ export interface HubPageData {
 }
 
 export const HERO_MEDIA = {
-  image: heroPropImg,
-  alt: 'Strapped bundles of legally compliant UK prop money with SPECIMEN markings beside a cinema clapperboard and lens on dark slate',
+  image: '/assets/aistudio/91VOyRXAtBL._AC_SX679__0a9ce921.jpg',
+  width: 679,
+  height: 622,
+  alt: 'Fanned stacks of strapped £20 British prop money bundles with £2000 currency bands',
 };
 
 export const TRUST_METRICS = [
   {
-    value: '1,400+',
-    label: 'UK productions supplied',
-    detail: 'Film, TV & stage shoots since 2019',
-  },
-  {
-    value: '100%',
-    label: 'BoE guideline compliant',
-    detail: 'Forgery Act 1981 safe specs',
-  },
-  {
     value: '24 hr',
     label: 'Tracked UK studio dispatch',
     detail: 'Same-day London courier option',
-  },
-  {
-    value: '4K / 8K',
-    label: 'Anti-glare matte finish',
-    detail: 'Calibrated for cinema optics',
   },
 ] as const;
 
