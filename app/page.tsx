@@ -19,6 +19,9 @@ export const metadata: Metadata = {
     absolute: siteConfig.defaultTitle,
   },
   description: siteConfig.defaultDescription,
+  verification: {
+    google: 'sWCoMyMGdS7ESb-5REGDZKu3NuxZewFXTvuzA0A7nDk',
+  },
   alternates: {
     canonical: siteConfig.baseUrl,
   },
@@ -146,12 +149,6 @@ export default function HomePage() {
                   >
                     <span>Shop Realistic Prop Money</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                  <Link
-                    href="/bank-of-england-compliance-guide"
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-zinc-600 bg-zinc-900/80 px-5 py-3 text-sm font-semibold text-zinc-100 transition-colors hover:border-yellow-500 hover:bg-zinc-800 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
-                  >
-                    Read Compliance Guide
                   </Link>
                 </div>
               </div>

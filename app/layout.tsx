@@ -82,6 +82,9 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  verification: {
+    google: 'sWCoMyMGdS7ESb-5REGDZKu3NuxZewFXTvuzA0A7nDk',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -90,6 +93,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en-GB"
       className={`${fraunces.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <meta name="google-site-verification" content="sWCoMyMGdS7ESb-5REGDZKu3NuxZewFXTvuzA0A7nDk" />
+      </head>
       <body
         suppressHydrationWarning
         className="flex min-h-screen flex-col bg-white font-sans text-zinc-900 antialiased"
