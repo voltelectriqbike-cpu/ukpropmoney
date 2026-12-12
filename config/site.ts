@@ -3,7 +3,7 @@ export const siteConfig = {
   legalName: 'UK Prop Money Supply Ltd',
   tagline: 'Realistic Prop Money Built for 4K Cinema & UK Productions',
   logo: '/assets/aistudio/Gemini_Generated_Image_bve3c0bve3c0bve3_b92bffcb.jpeg',
-  baseUrl: 'https://ukpropmoney.com',
+  baseUrl: 'https://www.ukpropmoney.com',
   titleTemplate: '%s | UK Prop Money',
   defaultTitle: 'Realistic Prop Money | UK & British Prop Banknotes',
   defaultDescription:

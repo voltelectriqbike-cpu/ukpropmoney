@@ -9,13 +9,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date('2026-12-08'),
+      lastModified: new Date('2026-12-11'),
       changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
       url: `${baseUrl}/products`,
-      lastModified: new Date('2026-12-08'),
+      lastModified: new Date('2026-12-11'),
       changeFrequency: 'weekly',
       priority: 0.95,
     },
@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: new Date('2026-12-08'),
+      lastModified: new Date('2026-12-11'),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
@@ -41,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const productRoutes: MetadataRoute.Sitemap = SHOP_PRODUCTS.map((product) => ({
     url: `${baseUrl}/products/${product.slug}`,
-    lastModified: new Date('2026-12-08'),
+    lastModified: new Date('2026-12-11'),
     changeFrequency: 'weekly',
     priority: 0.9,
   }));
